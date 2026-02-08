@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For Gauri ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+  <!-- Sound -->
+  <audio id="popSound">
+    <source src="https://assets.mixkit.co/sfx/preview/mixkit-fast-small-sweep-transition-166.mp3">
+  </audio>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(270deg, #ff9a9e, #fad0c4, #fbc2eb);
+      background-size: 600% 600%;
+      animation: bgMove 10s ease infinite;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+    }
+
+    @keyframes bgMove {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      width: 85%;
+      max-width: 380px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+      transform-style: preserve-3d;
+      transition: transform 0.1s;
+      position: relative;
+      z-index: 2;
+    }
+
+    h2 {
+      font-family: 'Pacifico', cursive;
+      color: #ff4d6d;
+      font-size: 28px;
+    }
+
+    p {
+      font-size: 16px;
+      color: #333;
+      line-height: 1.6;
+      animation: fade 0.5s ease;
+    }
+
+    @keyframes fade {
+      from {opacity:0; transform: translateY(10px);}
+      to {opacity:1; transform: translateY(0);}
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 26px;
+      border-radius: 30px;
+      border: none;
+      background: #ff4d6d;
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    #no {
+      background: #aaa;
+      position: absolute;
+      animation: shake 0.25s infinite alternate;
+    }
+
+    @keyframes shake {
+      from {transform: translateX(-2px);}
+      to {transform: translateX(2px);}
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 20px;
+      animation: float 5s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes float {
+      0% {transform: translateY(0); opacity: 0;}
+      10% {opacity: 1;}
+      100% {transform: translateY(-110vh); opacity: 0;}
+    }
+
+    .bigHeart {
+      font-size: 100px;
+      animation: pop 1s ease;
+    }
+
+    @keyframes pop {
+      0% {transform: scale(0);}
+      70% {transform: scale(1.2);}
+      100% {transform: scale(1);}
+    }
+
+    .name {
+      font-family: 'Pacifico', cursive;
+      color: #ff4d6d;
+      font-size: 32px;
+      margin-top: -10px;
+    }
+
+    input {
+      padding: 10px;
+      border-radius: 20px;
+      border: 1px solid #ccc;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+  <h2>Hey ❤️</h2>
+  <p>Enter your name to continue</p>
+  <input id="nameInput" placeholder="Your name">
+  <br>
+  <button onclick="unlock()">Continue</button>
+</div>
+
+<script>
+let messages = [
+  "So… it’s Propose Day 😅",
+  "We started as friends, and somewhere in between your smile became my favourite thing.",
+  "I still tease you, you still act annoyed, but that’s kind of us.",
+  "I want honesty, to grow together, and to stay with each other no matter what.",
+  "And yes… I want to be important to you… maybe even the centre of your world 😏",
+  "So this is me asking you again — simply and honestly.",
+  "Will you stay with me? ❤️"
+];
+
+let i = 0;
+
+function unlock() {
+  let name = document.getElementById("nameInput").value.toLowerCase();
+  if (name === "gauri") {
+    document.getElementById("card").innerHTML = `
+      <h2>Hey Gauri ❤️</h2>
+      <p id="text">${messages[0]}</p>
+      <button onclick="next()">Next</button>
+    `;
+    i = 1;
+  } else {
+    alert("Only Gauri is allowed 😌");
+  }
+}
+
+function next() {
+  if (i < messages.length) {
+    document.getElementById("text").innerText = messages[i++];
+  } else {
+    document.getElementById("card").innerHTML = `
+      <h2>So… 💍</h2>
+      <p>Do you accept?</p>
+      <button onclick="yes()">Yes 😍</button>
+      <button id="no" onmouseover="move()">No 😝</button>
+    `;
+  }
+}
+
+function move() {
+  let no = document.getElementById("no");
+  no.style.left = Math.random()*260 + "px";
+  no.style.top = Math.random()*180 + "px";
+}
+
+function yes() {
+  document.getElementById("popSound").play();
+  document.getElementById("card").innerHTML = `
+    <div class="bigHeart">❤️</div>
+    <div class="name">Gauri</div>
+    <p>You already have my heart.</p>
+  `;
+}
+
+function createHeart() {
+  let h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "❤️";
+  h.style.left = Math.random()*100 + "vw";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 5000);
+}
+setInterval(createHeart, 400);
+
+// 3D tilt
+document.addEventListener("mousemove", e => {
+  const card = document.querySelector(".card");
+  let x = (window.innerWidth/2 - e.pageX)/20;
+  let y = (window.innerHeight/2 - e.pageY)/20;
+  card.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+});
+</script>
+
+</body>
+</html>
